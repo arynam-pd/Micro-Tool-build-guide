@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Micro-Tool Websites — Complete Passive Income Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     CSS CUSTOM PROPERTIES — Dark Mode Design System
+  ============================================================ */
+  :root {
+    --bg-base:       #0d0f14;
+    --bg-surface:    #13161e;
+    --bg-elevated:   #1a1e2a;
+    --bg-hover:      #20253300;
+    --border:        #252b3a;
+    --border-light:  #2e3548;
+
+    --accent:        #4ade80;
+    --accent-dim:    #22c55e33;
+    --accent-glow:   #4ade8022;
+    --accent2:       #60a5fa;
+    --accent2-dim:   #3b82f633;
+    --accent3:       #f59e0b;
+    --accent3-dim:   #f59e0b22;
+    --danger:        #f87171;
+    --warning:       #fbbf24;
+    --success:       #4ade80;
+
+    --text-primary:  #e8ecf5;
+    --text-secondary:#8892a8;
+    --text-muted:    #545e78;
+    --text-accent:   #4ade80;
+
+    --font-display:  'Syne', sans-serif;
+    --font-body:     'DM Sans', sans-serif;
+    --font-mono:     'DM Mono', monospace;
+
+    --radius-sm:     6px;
+    --radius-md:     10px;
+    --radius-lg:     16px;
+    --radius-xl:     24px;
+
+    --shadow-sm:  0 1px 3px rgba(0,0,0,0.4);
+    --shadow-md:  0 4px 16px rgba(0,0,0,0.5);
+    --shadow-lg:  0 8px 32px rgba(0,0,0,0.6);
+    --shadow-accent: 0 0 24px rgba(74,222,128,0.12);
+  }
+
+  /* ============================================================
+     RESET & BASE
+  ============================================================ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle grid texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ============================================================
+     LAYOUT
+  ============================================================ */
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ============================================================
+     HERO
+  ============================================================ */
+  .hero {
+    padding: 5rem 0 4rem;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.9rem;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 span.highlight {
+    color: var(--accent);
+    position: relative;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 44rem;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .hero-meta span { display: flex; align-items: center; gap: 0.4rem; }
+  .hero-meta .icon { color: var(--accent); }
+
+  /* ============================================================
+     PROGRESS TRACKER
+  ============================================================ */
+  .progress-tracker {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 2rem 2.5rem;
+    margin: 2rem 0 3.5rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .progress-tracker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .progress-tracker-header h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .progress-count {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--accent);
+  }
+
+  .progress-bar-bg {
+    background: var(--border);
+    border-radius: 999px;
+    height: 6px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 999px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+
+  .phase-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .phase-pill {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-light);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: transparent;
+  }
+
+  .phase-pill.done {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .phase-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ============================================================
+     TABLE OF CONTENTS
+  ============================================================ */
+  .toc-section {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 2rem 2.5rem;
+    margin-bottom: 3.5rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .toc-section h2 {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+  }
+
+  .toc-item:hover {
+    background: var(--bg-elevated);
+    border-color: var(--border);
+    color: var(--text-primary);
+  }
+
+  .toc-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    min-width: 1.5rem;
+  }
+
+  /* ============================================================
+     SECTION CARDS
+  ============================================================ */
+  .section-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    margin-bottom: 2rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: border-color 0.2s ease;
+  }
+
+  .section-card:hover { border-color: var(--border-light); }
+
+  .section-card.active { border-color: var(--accent); box-shadow: var(--shadow-accent); }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.6rem 2rem;
+    cursor: pointer;
+    user-select: none;
+    gap: 1rem;
+  }
+
+  .section-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .section-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .section-header .phase-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 0.15rem;
+  }
+
+  .chevron {
+    color: var(--text-muted);
+    transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+
+  .section-card.open .chevron { transform: rotate(180deg); }
+
+  .section-body {
+    display: none;
+    padding: 0 2rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-body.open { display: block; }
+
+  /* ============================================================
+     CONTENT TYPOGRAPHY
+  ============================================================ */
+  .content h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 2rem 0 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .content h3:first-child { margin-top: 1.5rem; }
+
+  .content p {
+    color: var(--text-secondary);
+    font-size: 0.93rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .content strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .content ul, .content ol {
+    padding-left: 0;
+    margin-bottom: 1.2rem;
+    list-style: none;
+  }
+
+  .content ul li, .content ol li {
+    position: relative;
+    padding-left: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.93rem;
+    line-height: 1.75;
+  }
+
+  .content ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.8rem;
+    top: 0.15rem;
+  }
+
+  .content ol { counter-reset: ol-counter; }
+  .content ol li { counter-increment: ol-counter; }
+  .content ol li::before {
+    content: counter(ol-counter);
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    top: 0.2rem;
+    width: 1.1rem;
+    text-align: right;
+  }
+
+  /* ============================================================
+     CODE BLOCKS
+  ============================================================ */
+  .code-block {
+    background: var(--bg-base);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin: 1.2rem 0;
+    overflow: hidden;
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.55rem 1rem;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .code-lang {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .copy-btn {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.2rem 0.55rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .copy-btn.copied { color: var(--accent); border-color: var(--accent); }
+
+  .code-content {
+    padding: 1.1rem 1.2rem;
+    overflow-x: auto;
+  }
+
+  .code-content pre {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    white-space: pre;
+  }
+
+  .code-content .cm { color: var(--text-muted); font-style: italic; }
+  .code-content .kw { color: var(--accent2); }
+  .code-content .st { color: var(--accent); }
+  .code-content .nb { color: var(--accent3); }
+
+  /* ============================================================
+     TABLES
+  ============================================================ */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1.2rem 0;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+
+  thead tr {
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+  }
+
+  thead th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s ease;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--bg-elevated); }
+
+  tbody td {
+    padding: 0.75rem 1rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    vertical-align: top;
+  }
+
+  tbody td strong { color: var(--text-primary); font-weight: 500; }
+
+  .badge {
+    display: inline-block;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+  }
+
+  .badge-green { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent); }
+  .badge-blue  { background: var(--accent2-dim); color: var(--accent2); border: 1px solid var(--accent2); }
+  .badge-amber { background: var(--accent3-dim); color: var(--accent3); border: 1px solid var(--accent3); }
+  .badge-red   { background: #f8717122; color: var(--danger); border: 1px solid var(--danger); }
+
+  /* ============================================================
+     CALLOUT BOXES
+  ============================================================ */
+  .callout {
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    margin: 1.2rem 0;
+    border-left: 3px solid;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .callout-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+  .callout-body { flex: 1; }
+  .callout-body p { margin-bottom: 0; font-size: 0.88rem; }
+  .callout-body strong { font-size: 0.88rem; display: block; margin-bottom: 0.3rem; }
+
+  .callout-green { background: var(--accent-glow); border-color: var(--accent); }
+  .callout-green .callout-body p, .callout-green .callout-body strong { color: #86efac; }
+
+  .callout-blue { background: var(--accent2-dim); border-color: var(--accent2); }
+  .callout-blue .callout-body p, .callout-blue .callout-body strong { color: #93c5fd; }
+
+  .callout-amber { background: var(--accent3-dim); border-color: var(--accent3); }
+  .callout-amber .callout-body p, .callout-amber .callout-body strong { color: #fcd34d; }
+
+  .callout-red { background: #f8717122; border-color: var(--danger); }
+  .callout-red .callout-body p, .callout-red .callout-body strong { color: #fca5a5; }
+
+  /* ============================================================
+     CHECKLIST
+  ============================================================ */
+  .checklist-group {
+    margin: 1rem 0;
+  }
+
+  .checklist-group-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.12s ease;
+    margin-bottom: 0.25rem;
+  }
+
+  .check-item:hover { background: var(--bg-elevated); }
+
+  .check-item input[type="checkbox"] {
+    appearance: none;
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--border-light);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    background: transparent;
+  }
+
+  .check-item input[type="checkbox"]:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .check-item input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: -1px;
+    left: 2px;
+    color: #0d0f14;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .check-item label {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    line-height: 1.6;
+    transition: all 0.15s ease;
+  }
+
+  .check-item.checked label {
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+
+  /* ============================================================
+     INCOME ESTIMATOR
+  ============================================================ */
+  .estimator {
+    background: var(--bg-base);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin: 1.2rem 0;
+  }
+
+  .estimator h4 {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .slider-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+  }
+
+  .slider-label span {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  .slider-label .val {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 0 0 3px var(--accent-dim);
+    transition: box-shadow 0.15s ease;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 0 5px var(--accent-dim);
+  }
+
+  .estimator-result {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-top: 1.2rem;
+  }
+
+  .result-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+    text-align: center;
+  }
+
+  .result-card .label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+  }
+
+  .result-card .amount {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .result-card .sub {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+  }
+
+  /* ============================================================
+     PHASE TIMELINE
+  ============================================================ */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin: 1rem 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.2rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.6rem;
+    top: 1.1rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--bg-base), 0 0 0 4px var(--accent);
+  }
+
+  .timeline-month {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-text {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  /* ============================================================
+     CORRECTION CARDS
+  ============================================================ */
+  .correction-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+
+  .correction-header {
+    padding: 0.85rem 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--bg-elevated);
+  }
+
+  .correction-status {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .status-verified { background: var(--accent-dim); color: var(--accent); }
+  .status-wrong    { background: #f8717122; color: var(--danger); }
+  .status-gap      { background: var(--accent3-dim); color: var(--accent3); }
+  .status-partial  { background: var(--accent2-dim); color: var(--accent2); }
+
+  .correction-title {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .correction-body {
+    padding: 0.85rem 1.1rem;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    border-top: 1px solid var(--border);
+  }
+
+  .correction-body .original {
+    background: #f8717115;
+    border-left: 2px solid var(--danger);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 0.6rem;
+    font-style: italic;
+    font-size: 0.84rem;
+    color: #fca5a5;
+  }
+
+  .correction-body .fixed {
+    background: var(--accent-glow);
+    border-left: 2px solid var(--accent);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.84rem;
+    color: #86efac;
+  }
+
+  /* ============================================================
+     RESOURCE LINKS
+  ============================================================ */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .resource-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    text-decoration: none;
+    display: block;
+    transition: all 0.15s ease;
+  }
+
+  .resource-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .resource-card .r-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+  }
+
+  .resource-card .r-name {
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .resource-card .r-url {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    word-break: break-all;
+  }
+
+  /* ============================================================
+     STICKY NAV
+  ============================================================ */
+  .sticky-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(13,15,20,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transform: translateY(-100%);
+    transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+  }
+
+  .sticky-nav.visible { transform: translateY(0); }
+
+  .sticky-nav .brand {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  .sticky-nav .brand span { color: var(--accent); }
+
+  .nav-progress {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    max-width: 20rem;
+  }
+
+  .nav-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+
+  .nav-btn {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.3rem 0.7rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .nav-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ============================================================
+     FOOTER
+  ============================================================ */
+  .footer {
+    padding: 3rem 0 4rem;
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+    text-align: center;
+  }
+
+  .footer p {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .footer span { color: var(--accent); }
+
+  /* ============================================================
+     SECTION COLOR THEMES (icon backgrounds)
+  ============================================================ */
+  .ic-green  { background: var(--accent-dim);  color: var(--accent); }
+  .ic-blue   { background: var(--accent2-dim); color: var(--accent2); }
+  .ic-amber  { background: var(--accent3-dim); color: var(--accent3); }
+  .ic-red    { background: #f8717122; color: var(--danger); }
+  .ic-purple { background: #a78bfa22; color: #a78bfa; }
+  .ic-cyan   { background: #22d3ee22; color: #22d3ee; }
+  .ic-pink   { background: #f472b622; color: #f472b6; }
+  .ic-teal   { background: #2dd4bf22; color: #2dd4bf; }
+
+  /* ============================================================
+     RESPONSIVE
+  ============================================================ */
+  @media (max-width: 640px) {
+    .page-wrapper { padding: 0 1rem; }
+    .hero { padding: 3rem 0 2.5rem; }
+    .section-header { padding: 1.2rem 1.2rem; }
+    .section-body { padding: 0 1.2rem 1.5rem; }
+    .estimator-result { grid-template-columns: 1fr; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .resource-grid { grid-template-columns: 1fr; }
+    .sticky-nav { padding: 0.6rem 1rem; }
+    .progress-tracker { padding: 1.5rem; }
+    .toc-section { padding: 1.5rem; }
+  }
+
+  /* ============================================================
+     ANIMATIONS
+  ============================================================ */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-in {
+    opacity: 0;
+    animation: fadeInUp 0.45s cubic-bezier(.4,0,.2,1) forwards;
+  }
+
+  .section-card { opacity: 0; transform: translateY(12px); transition: opacity 0.4s ease, transform 0.4s ease; }
+  .section-card.visible { opacity: 1; transform: translateY(0); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-base); }
+  ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+  /* Selection */
+  ::selection { background: var(--accent-dim); color: var(--accent); }
+
+  /* Inline code */
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav" id="stickyNav">
+  <div class="brand">Micro<span>Tools</span> Guide</div>
+  <div class="nav-progress"><div class="nav-progress-fill" id="navProgress"></div></div>
+  <button class="nav-btn" onclick="expandAll()">Expand All</button>
+  <button class="nav-btn" onclick="collapseAll()">Collapse All</button>
+</nav>
+
+<div class="page-wrapper">
+
+  <!-- HERO -->
+  <header class="hero animate-in">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Complete Verified Guide · June 2026
+    </div>
+    <h1>Build Micro-Tool Websites &amp;<br><span class="highlight">Generate Passive Income</span></h1>
+    <p class="hero-sub">
+      The complete end-to-end playbook for building single-purpose utility tools, ranking them with SEO, and monetizing via Google AdSense — built from transcript analysis, fact-checked and gap-filled.
+    </p>
+    <div class="hero-meta">
+      <span><span class="icon">◈</span> 15 Phases Covered</span>
+      <span><span class="icon">◈</span> Astro JS + Cloudflare Pages</span>
+      <span><span class="icon">◈</span> Zero Hosting Cost</span>
+      <span><span class="icon">◈</span> 9 Corrections Applied</span>
+    </div>
+  </header>
+
+  <!-- PROGRESS TRACKER -->
+  <div class="progress-tracker animate-in" style="animation-delay:0.1s">
+    <div class="progress-tracker-header">
+      <h3>Your Progress</h3>
+      <span class="progress-count" id="checkCount">0 / 52 tasks</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+    <div class="phase-pills">
+      <span class="phase-pill" id="pill-build">Build</span>
+      <span class="phase-pill" id="pill-deploy">Deploy</span>
+      <span class="phase-pill" id="pill-seo">SEO</span>
+      <span class="phase-pill" id="pill-monetize">Monetize</span>
+    </div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc-section animate-in" style="animation-delay:0.15s">
+    <h2>Contents</h2>
+    <div class="toc-grid">
+      <a class="toc-item" href="#s1"><span class="toc-num">01</span>What This Strategy Is</a>
+      <a class="toc-item" href="#s2"><span class="toc-num">02</span>Tools &amp; Stack</a>
+      <a class="toc-item" href="#s3"><span class="toc-num">03</span>Phase 1 — Find a Problem</a>
+      <a class="toc-item" href="#s4"><span class="toc-num">04</span>Phase 2 — Keywords &amp; Domain</a>
+      <a class="toc-item" href="#s5"><span class="toc-num">05</span>Phase 3 — Dev Environment</a>
+      <a class="toc-item" href="#s6"><span class="toc-num">06</span>Phase 4 — Build with AI</a>
+      <a class="toc-item" href="#s7"><span class="toc-num">07</span>Phase 5 — On-Page SEO</a>
+      <a class="toc-item" href="#s8"><span class="toc-num">08</span>Phase 6 — Deploy to Cloudflare</a>
+      <a class="toc-item" href="#s9"><span class="toc-num">09</span>Phase 7 — Connect Domain</a>
+      <a class="toc-item" href="#s10"><span class="toc-num">10</span>Phase 8 — Search Engines</a>
+      <a class="toc-item" href="#s11"><span class="toc-num">11</span>Phase 9 — Google AdSense</a>
+      <a class="toc-item" href="#s12"><span class="toc-num">12</span>Phase 10 — Monitor &amp; Scale</a>
+      <a class="toc-item" href="#s13"><span class="toc-num">13</span>Income Estimator</a>
+      <a class="toc-item" href="#s14"><span class="toc-num">14</span>Corrections &amp; Fact-Checks</a>
+      <a class="toc-item" href="#s15"><span class="toc-num">15</span>Master Checklist</a>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 1 ===================== -->
+  <div class="section-card" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-green">💡</div>
+        <div>
+          <h2>What This Strategy Is &amp; Why It Works</h2>
+          <span class="phase-label">Overview · Core Loop</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <div class="callout callout-green">
+          <span class="callout-icon">→</span>
+          <div class="callout-body">
+            <strong>Core Loop</strong>
+            <p>Find a micro-problem → Build a single-purpose tool → SEO-rank it → Monetize via Google AdSense</p>
+          </div>
+        </div>
+
+        <h3>Why it works</h3>
+        <ul>
+          <li><strong>Low competition niches:</strong> A specific tool (e.g., "online ruler") has far fewer competitors than a broad topic blog.</li>
+          <li><strong>High intent traffic:</strong> Users searching for a tool are already sold — they stick around, reducing bounce rate, which boosts rankings.</li>
+          <li><strong>Zero-to-minimal build cost:</strong> Free hosting (Cloudflare Pages), free AI coding tools. Only cost is a domain (~₹800–₹1,200/year or ~$10–$12/year).</li>
+          <li><strong>Passive once ranked:</strong> A ranked tool earns without you doing anything. Build more while old ones keep earning.</li>
+          <li><strong>Portfolio value:</strong> Even if no tool goes viral, 12 live deployed projects are a career asset in any developer interview.</li>
+        </ul>
+
+        <h3>Realistic expectations</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Scenario</th><th>Timeline</th><th>Expected Outcome</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge-green">Best case</span></td><td>3–4 months</td><td>1–2 tools rank top-5 for their keyword, consistent daily traffic</td></tr>
+              <tr><td><span class="badge badge-blue">Average case</span></td><td>6–9 months</td><td>Tool starts appearing page 1–2, growing traffic</td></tr>
+              <tr><td><span class="badge badge-amber">Slow case</span></td><td>9–12 months</td><td>Higher competition than expected; still builds SEO foundation</td></tr>
+              <tr><td><span class="badge badge-green">Earning (100 visitors/day US)</span></td><td>Ongoing</td><td>~$1–$5/day per tool depending on niche CPM</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-blue">
+          <span class="callout-icon">ℹ</span>
+          <div class="callout-body">
+            <p>The compounding effect is key. Build 1 tool/month. After 12 months you have 12 tools across different niches — even 2–3 ranking tools generating consistent income change the math significantly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 2 ===================== -->
+  <div class="section-card" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-blue">⚙️</div>
+        <div>
+          <h2>Tools &amp; Stack You Need</h2>
+          <span class="phase-label">Tech Stack · Required Installs</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <h3>Complete Tech Stack</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Layer</th><th>Tool</th><th>Cost</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Framework</td><td><strong>Astro JS</strong></td><td><span class="badge badge-green">Free</span></td><td>Static-first, ships zero JS by default, best Core Web Vitals, SEO-optimized. Acquired by Cloudflare Jan 2026.</td></tr>
+              <tr><td>Styling</td><td><strong>Tailwind CSS v3</strong></td><td><span class="badge badge-green">Free</span></td><td>AI agents code v3 well; v4 not yet stable with AI tools</td></tr>
+              <tr><td>Hosting</td><td><strong>Cloudflare Pages</strong></td><td><span class="badge badge-green">Free</span></td><td>CDN-backed, unlimited static requests on free tier</td></tr>
+              <tr><td>Domain</td><td><strong>BigRock / GoDaddy / Namecheap</strong></td><td><span class="badge badge-amber">₹800–1,200/yr</span></td><td>.com only — critical for ranking</td></tr>
+              <tr><td>AI Coding</td><td><strong>OpenCode / Cursor / Gemini CLI</strong></td><td><span class="badge badge-green">Free tiers</span></td><td>AI writes all code; you direct and review</td></tr>
+              <tr><td>Version Control</td><td><strong>Git + VS Code</strong></td><td><span class="badge badge-green">Free</span></td><td>Required for rollback and code management</td></tr>
+              <tr><td>Analytics</td><td><strong>Google Analytics 4</strong></td><td><span class="badge badge-green">Free</span></td><td>Track users; know when to apply for AdSense</td></tr>
+              <tr><td>Search</td><td><strong>Google Search Console</strong></td><td><span class="badge badge-green">Free</span></td><td>Submit sitemap, request indexing, track clicks</td></tr>
+              <tr><td>Search</td><td><strong>Bing Webmaster Tools</strong></td><td><span class="badge badge-green">Free</span></td><td>15–20% additional traffic on top of Google</td></tr>
+              <tr><td>Keywords</td><td><strong>Ahrefs Free Keyword Generator</strong></td><td><span class="badge badge-green">Free</span></td><td>Verify search volume for your target keyword</td></tr>
+              <tr><td>Domain Search</td><td><strong>instantdomainsearch.com</strong></td><td><span class="badge badge-green">Free</span></td><td>Real-time .com availability check</td></tr>
+              <tr><td>Favicon</td><td><strong>logofas.t + realfavicongenerator.net</strong></td><td><span class="badge badge-green">Free</span></td><td>Branded favicons for all device sizes</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Required Installs (One-Time)</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">bash</span>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+          </div>
+          <div class="code-content"><pre><span class="cm"># 1. Git</span>
+<span class="cm"># Windows: https://git-scm.com/download/win</span>
+<span class="cm"># Mac: brew install git</span>
+
+<span class="cm"># 2. Node.js v18+ — https://nodejs.org</span>
+
+<span class="cm"># 3. VS Code — https://code.visualstudio.com</span>
+
+<span class="cm"># Verify all three:</span>
+git --version
+node --version
+code --version</pre></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 3 ===================== -->
+  <div class="section-card" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-amber">🔍</div>
+        <div>
+          <h2>Phase 1 — Find a Problem Worth Solving</h2>
+          <span class="phase-label">Hardest step · Most important</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <div class="callout callout-amber">
+          <span class="callout-icon">⚠</span>
+          <div class="callout-body"><p>This is the hardest and most important step. Everything downstream depends on it. Spend more time here than anywhere else.</p></div>
+        </div>
+
+        <h3>Criteria for a good micro-tool idea (ALL must pass)</h3>
+        <ol>
+          <li>You or someone you know has faced this exact problem — familiarity gives you product instinct</li>
+          <li>A simple tool can solve it with no back-end, no database, no paid APIs — purely client-side JS</li>
+          <li>Existing solutions are bad, ugly, or incomplete — that's your competitive gap</li>
+          <li>People search for it on Google — validated with keyword research (Phase 2)</li>
+          <li>The keyword targets the US or other high-CPM markets — US CPM rates are 5–20x higher than India</li>
+        </ol>
+
+        <h3>4 Methods to Find Ideas</h3>
+        <ul>
+          <li><strong>Method 1 — Search + notice gaps:</strong> Google a small problem you had. Click top 3–4 results. Note what's missing, ugly, or broken. If you feel "I could make this 2x better," that's your idea.</li>
+          <li><strong>Method 2 — People Also Ask:</strong> Search your niche + "tool" / "calculator" / "generator" on Google. Scroll to "People Also Ask" — each question is a potential tool idea.</li>
+          <li><strong>Method 3 — Reddit / Quora mining:</strong> Search <code>site:reddit.com "is there a tool that"</code> — these threads show real unsatisfied user needs.</li>
+          <li><strong>Method 4 — Ask AI:</strong> Prompt your AI for 20 micro-tool ideas that are purely client-side, solve searchable problems, and have low competition.</li>
+        </ul>
+
+        <h3>Good Micro-Tool Categories</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Category</th><th>Examples</th></tr></thead>
+            <tbody>
+              <tr><td>Unit Converters</td><td>Length, weight, temperature, cooking measurements</td></tr>
+              <tr><td>Calculators</td><td>EMI, compound interest, BMI, calorie, tip calculator</td></tr>
+              <tr><td>Text Tools</td><td>Word counter, case converter, slug generator, Lorem Ipsum</td></tr>
+              <tr><td>Time Tools</td><td>Timezone converter, age calculator, countdown timers</td></tr>
+              <tr><td>Color Tools</td><td>Hex to RGB, palette generator, contrast checker</td></tr>
+              <tr><td>Dev Tools</td><td>JSON formatter, base64 encoder, regex tester, CSS gradient</td></tr>
+              <tr><td>Math Tools</td><td>Percentage calculator, fraction simplifier, prime checker</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-red">
+          <span class="callout-icon">✗</span>
+          <div class="callout-body">
+            <strong>What NOT to build</strong>
+            <p>Anything requiring a paid API (OpenAI, Google Maps, etc.) — ongoing cost kills the model. Anything so complex it takes months. Topics with huge competition (e.g., "text to image AI").</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 4 ===================== -->
+  <div class="section-card" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-cyan">🔑</div>
+        <div>
+          <h2>Phase 2 — Keyword Research &amp; Domain Strategy</h2>
+          <span class="phase-label">Validate · Research · Buy Domain</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <h3>Step 1: Validate your keyword</h3>
+        <p>Go to <strong>Ahrefs Free Keyword Generator</strong> → enter your concept → check Volume. Aim for <strong>500–10,000 monthly US searches</strong>. Below 500 = too niche. Above 50,000 = too competitive.</p>
+        <p>Also type your keyword in Google, press Space — note all autocomplete suggestions. These are additional keywords to target.</p>
+
+        <h3>Step 2: Analyze competition</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Signal</th><th>What it means for you</th></tr></thead>
+            <tbody>
+              <tr><td>Top results are government / Wikipedia pages</td><td><span class="badge badge-green">Very low competition — rank fast</span></td></tr>
+              <tr><td>Top results have poor mobile UX</td><td><span class="badge badge-green">UX advantage is yours</span></td></tr>
+              <tr><td>Top results lack FAQ sections</td><td><span class="badge badge-green">Easy SEO win</span></td></tr>
+              <tr><td>Top results are slow or ad-heavy</td><td><span class="badge badge-green">Better UX = better rankings</span></td></tr>
+              <tr><td>Top 3 are specialized tools from big brands</td><td><span class="badge badge-red">Hard — consider niching down</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Step 3: Domain Rules (non-negotiable)</h3>
+        <ol>
+          <li><strong>.com only</strong> — don't use .net, .io, .online, .tools. .com ranks best and earns user trust</li>
+          <li><strong>Primary keyword must be in the domain</strong> — if tool = "online ruler", domain must contain "ruler"</li>
+          <li><strong>Short is better</strong> — max 3 words, no hyphens</li>
+          <li><strong>No trademark names</strong> in your domain</li>
+          <li><strong>Check spelling 3 times</strong> before purchasing — cannot undo a domain buy</li>
+          <li><strong>Buy AFTER writing the code</strong> — avoid spending money before validating the concept works technically</li>
+        </ol>
+
+        <h3>Step 4: Domain Registrar Comparison</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Registrar</th><th>UPI</th><th>Price</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><strong>BigRock</strong></td><td><span class="badge badge-green">✓ Yes</span></td><td>₹750–₹900/yr</td><td>Best for India buyers, UPI + Net Banking</td></tr>
+              <tr><td><strong>GoDaddy</strong></td><td><span class="badge badge-green">✓ Yes</span></td><td>₹129–₹1,500/yr</td><td>Watch for inflated renewal prices — always select 1-year plan</td></tr>
+              <tr><td><strong>Namecheap</strong></td><td><span class="badge badge-red">✗ No</span></td><td>~$9–$12/yr</td><td>Best interface; card only</td></tr>
+              <tr><td><strong>Hostinger</strong></td><td><span class="badge badge-green">✓ Yes</span></td><td>₹900–₹1,000/yr</td><td>Good option; verify taxes included</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-amber">
+          <span class="callout-icon">⚠</span>
+          <div class="callout-body"><p><strong>Always buy the 1-year plan only.</strong> You don't yet know if the tool will succeed. If it's getting traffic after a year, renew. If not, let it expire. This keeps sunk cost minimal.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 5 ===================== -->
+  <div class="section-card" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-blue">🛠</div>
+        <div>
+          <h2>Phase 3 — Set Up Your Dev Environment</h2>
+          <span class="phase-label">One-time setup · Astro + AI Skills</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <h3>Initialize Astro Project</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <div class="code-content"><pre><span class="cm"># 1. Create project folder named after your domain</span>
+mkdir real-online-ruler
+cd real-online-ruler
+
+<span class="cm"># 2. Open in VS Code</span>
+code .
+
+<span class="cm"># 3. In VS Code terminal — install Astro (latest from docs.astro.build)</span>
+npm create astro@latest .
+<span class="cm"># When prompted:</span>
+<span class="cm"># → Initialize git repo: YES</span>
+<span class="cm"># → Install dependencies: YES</span>
+<span class="cm"># → TypeScript: Strict (recommended)</span></pre></div>
+        </div>
+
+        <h3>Install AI Skills Before Coding</h3>
+        <p>Skills are context files that teach your AI agent how to build great websites. Fetch them once and they live in your project directory.</p>
+        <ul>
+          <li><strong>Vercel design.md</strong> — teaches AI good UI/UX principles. Search "Vercel design.md" on Google → copy the download command → run in terminal.</li>
+          <li><strong>Web Design Guidelines skill</strong> — install via your AI agent's skill-install command.</li>
+          <li><strong>Tailwind CSS v3 Docs skill</strong> — install via your AI agent's skill-install command.</li>
+        </ul>
+
+        <h3>Install Astro MCP Server</h3>
+        <p>The Astro MCP server gives your AI agent real-time access to Astro's latest documentation, preventing it from using outdated APIs.</p>
+        <ul>
+          <li>Search "Astro JS MCP" → first result → follow installation instructions for your agent</li>
+          <li>For OpenCode: paste the MCP config command in VS Code terminal</li>
+          <li>For Gemini CLI: paste the MCP config in your prompt</li>
+        </ul>
+
+        <div class="callout callout-green">
+          <span class="callout-icon">→</span>
+          <div class="callout-body"><p>Always install skills before asking AI to build anything. This one step dramatically improves output quality — the difference between a generic-looking site and a polished one.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 6 ===================== -->
+  <div class="section-card" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-purple">🤖</div>
+        <div>
+          <h2>Phase 4 — Build the Tool with AI</h2>
+          <span class="phase-label">Master Prompt · Must-Have Features · Iterative Loop</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <h3>The Master Prompt Structure</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <div class="code-content"><pre>You are building a production-ready micro-tool website using 
+Astro JS and Tailwind CSS v3.
+
+Website: [Your tool name, e.g., "Real Online Ruler"]
+Domain: [yourdomain.com]
+Tool purpose: [One sentence description]
+
+Competitors to analyze and improve upon:
+- [URL 1 of competitor]
+- [URL 2 of competitor]
+
+Please:
+1. Visit competitor URLs, analyze features, identify gaps and UI problems
+2. Build a significantly better version with these improvements: [list]
+3. Use MPA architecture — full page reload on every navigation (NOT SPA)
+4. Use the Vercel design.md and Web Design Guidelines skills in this project
+5. Include dark mode with keyboard toggle (press D)
+6. Ensure full mobile responsiveness — test at 375px width
+7. Add keyboard shortcuts for common actions
+8. Make it significantly better than competitors in design and functionality</pre></div>
+        </div>
+
+        <h3>Must-Have Features (All Required)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Feature</th><th>Why It Matters</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Dark mode toggle</strong></td><td>Industry standard 2026; looks unfinished without it</td></tr>
+              <tr><td><strong>Mobile responsive</strong></td><td>60%+ of web traffic is mobile; broken mobile = high bounce = bad rankings</td></tr>
+              <tr><td><strong>Keyboard shortcuts</strong></td><td>Improves UX; keeps power users engaged longer</td></tr>
+              <tr><td><strong>Multi-language (optional)</strong></td><td>Each language = separate URL = more ranking opportunities</td></tr>
+              <tr><td><strong>MPA architecture</strong></td><td>SPA = Google sees 1 URL. MPA = every page independently indexable. Critical.</td></tr>
+              <tr><td><strong>FAQ section</strong></td><td>FAQ schema = Google rich results; massively helps ranking</td></tr>
+              <tr><td><strong>Privacy Policy page</strong></td><td>Required for AdSense approval</td></tr>
+              <tr><td><strong>Terms of Service page</strong></td><td>Required for AdSense approval</td></tr>
+              <tr><td><strong>About page</strong></td><td>Required for AdSense approval</td></tr>
+              <tr><td><strong>Contact page</strong></td><td>Required for AdSense approval</td></tr>
+              <tr><td><strong>Custom 404 page</strong></td><td>Replace Astro default; keeps users on your site</td></tr>
+              <tr><td><strong>Favicon</strong></td><td>Without it, your site looks unfinished and untrustworthy</td></tr>
+              <tr><td><strong>sitemap.xml</strong></td><td>Tells Google all pages on your site</td></tr>
+              <tr><td><strong>robots.txt</strong></td><td>Tells Google bots how to crawl; links to sitemap</td></tr>
+              <tr><td><strong>Google Analytics script</strong></td><td>Added to &lt;head&gt; — track real users</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Git Commit Workflow (Do This Often)</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <div class="code-content"><pre>git add .
+git commit -m "Added FAQ section and dark mode"
+
+<span class="cm"># Revert if AI made unwanted changes:</span>
+git checkout -- .    <span class="cm"># discard all uncommitted changes</span></pre></div>
+        </div>
+
+        <h3>robots.txt Template</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">txt</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <div class="code-content"><pre>User-agent: *
+Allow: /
+
+Sitemap: https://yourdomain.com/sitemap.xml</pre></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 7 ===================== -->
+  <div class="section-card" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-teal">📈</div>
+        <div>
+          <h2>Phase 5 — On-Page SEO Optimization</h2>
+          <span class="phase-label">Keywords · FAQ · Structured Data</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <h3>The SEO Optimization Prompt</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">prompt</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <div class="code-content"><pre>/clear
+Perform full on-page SEO optimization for this Astro website.
+
+Target primary keyword: [e.g., "online ruler"]
+Target secondary keywords: [e.g., "ruler online", "screen ruler", 
+  "virtual ruler", "ruler in cm", "ruler in inches"]
+Target audience: US-based users
+
+Please:
+1. Optimize title tags (include primary keyword, under 60 characters)
+2. Optimize meta descriptions (under 160 characters)
+3. Add proper heading hierarchy H1 → H2 → H3 with keywords
+4. Add structured data (JSON-LD) for:
+   - WebApplication schema
+   - FAQPage schema (for FAQ section)
+   - BreadcrumbList schema
+5. Add Open Graph tags (og:title, og:description, og:image)
+6. Add Twitter Card meta tags
+7. Ensure canonical URL tags are set
+8. Add alt text to all images
+9. Ensure all internal links use descriptive anchor text</pre></div>
+        </div>
+
+        <h3>Building the FAQ Section</h3>
+        <ol>
+          <li>Ahrefs Keyword Generator → enter keyword → click <strong>Questions</strong> tab → copy all questions</li>
+          <li>Google your keyword → scroll to <strong>"People Also Ask"</strong> → expand and copy questions</li>
+          <li>Remove duplicates — keep 8–12 questions with highest relevance</li>
+          <li>Tell AI to implement with <strong>FAQPage JSON-LD structured data</strong> and accordion UI</li>
+        </ol>
+
+        <div class="callout callout-green">
+          <span class="callout-icon">★</span>
+          <div class="callout-body">
+            <strong>Why FAQs matter so much</strong>
+            <p>Google shows FAQ rich snippets directly in search results. Your site can appear TWICE on the same search page — once in regular results and once in the FAQ snippet — doubling your real estate.</p>
+          </div>
+        </div>
+
+        <h3>Content Density Tips</h3>
+        <ul>
+          <li>Each tool page needs at least 300–500 words of descriptive content — what it does, how to use it, why it's useful</li>
+          <li>Add a "How to use [tool name]" section — step-by-step instructions naturally include keywords</li>
+          <li>Don't stuff keywords — write naturally. Google's algorithms detect and penalize keyword stuffing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 8 ===================== -->
+  <div class="section-card" id="s8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-cyan">☁️</div>
+        <div>
+          <h2>Phase 6 — Deploy to Cloudflare (Free)</h2>
+          <span class="phase-label">Wrangler · Pages · Duplicate Content Fix</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <h3>Step 1: Login to Wrangler</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <div class="code-content"><pre>npx wrangler login
+<span class="cm"># Opens browser → authorize Cloudflare</span>
+<span class="cm"># If wrangler fails:</span>
+npm install wrangler@latest --save-dev</pre></div>
+        </div>
+
+        <h3>Step 2: Add deploy script to package.json</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">json</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <div class="code-content"><pre>{
+  "scripts": {
+    "dev":     "astro dev",
+    "build":   "astro build",
+    "preview": "astro preview",
+    "deploy":  "astro build && wrangler pages deploy dist"
+  }
+}</pre></div>
+        </div>
+
+        <div class="callout callout-red">
+          <span class="callout-icon">⚠</span>
+          <div class="callout-body">
+            <strong>Critical: Fix the Duplicate Content Problem</strong>
+            <p>Your site lives on TWO URLs: <code>yourdomain.com</code> AND <code>your-project.pages.dev</code>. Google penalizes duplicate content. Fix it immediately after deployment.</p>
+          </div>
+        </div>
+
+        <h3>Step 3: Fix Duplicate Content (create public/_headers)</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">_headers</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <div class="code-content"><pre>https://your-project-name.pages.dev/*
+  X-Robots-Tag: noindex</pre></div>
+        </div>
+
+        <p>Then re-deploy: <code>npm run deploy</code></p>
+        <p>Verify: Open Chrome DevTools on the pages.dev URL → Network tab → refresh → check response headers for <code>X-Robots-Tag: noindex</code>.</p>
+
+        <div class="callout callout-blue">
+          <span class="callout-icon">ℹ</span>
+          <div class="callout-body"><p><strong>Cloudflare Pages free tier = unlimited requests</strong> for static sites. The 100k/day limit in the transcript applies to Cloudflare Workers (server-side), not Pages. You're on Pages — you won't hit any limit with normal micro-tool traffic.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 9 ===================== -->
+  <div class="section-card" id="s9">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-green">🌐</div>
+        <div>
+          <h2>Phase 7 — Connect Your Domain</h2>
+          <span class="phase-label">Cloudflare DNS · Nameservers · www + root</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <h3>Step-by-Step Domain Connection</h3>
+        <ol>
+          <li>Log in to <strong>dash.cloudflare.com</strong> → Domains → Add a Domain</li>
+          <li>Enter your domain name → Continue → Select <strong>Free plan</strong></li>
+          <li>Delete all existing DNS records Cloudflare auto-detects</li>
+          <li>Add temp A record: Type=<code>A</code>, Name=<code>@</code>, IPv4=<code>8.8.8.8</code> (placeholder — Pages handles real routing)</li>
+          <li>Continue to Activation → copy the <strong>two nameservers</strong></li>
+          <li>At your registrar (BigRock/GoDaddy/etc.) → Manage → DNS → replace nameservers with the two Cloudflare gave you → Save</li>
+          <li>Wait 10–30 minutes → come back to Cloudflare and refresh</li>
+          <li>Workers &amp; Pages → your project → three dots → View Settings → Custom Domains</li>
+          <li>Add <strong>yourdomain.com</strong> → Continue → Activate Domain</li>
+          <li>Also add <strong>www.yourdomain.com</strong> → Continue → Activate Domain</li>
+        </ol>
+
+        <div class="callout callout-amber">
+          <span class="callout-icon">⚠</span>
+          <div class="callout-body"><p>Always set up BOTH <code>yourdomain.com</code> and <code>www.yourdomain.com</code>. Some search engines and users prefer the www version. Skipping it means the www version won't work at all.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 10 ===================== -->
+  <div class="section-card" id="s10">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-blue">📡</div>
+        <div>
+          <h2>Phase 8 — Submit to Search Engines</h2>
+          <span class="phase-label">Google Search Console · Bing Webmaster · Off-site Sharing</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <h3>Google Search Console Setup</h3>
+        <ol>
+          <li>Go to <strong>search.google.com/search-console</strong> → Add Property → Domain (not URL prefix)</li>
+          <li>Enter your domain (without https) → Continue</li>
+          <li>Copy the TXT verification record</li>
+          <li>In Cloudflare Dashboard → your domain → DNS → Records → Add Record:<br>
+            Type: <code>TXT</code>, Name: <code>@</code>, Content: paste Google verification string → Save</li>
+          <li>Wait 10 seconds → back in Search Console → Verify</li>
+          <li>Once verified → Sitemaps → enter <code>sitemap.xml</code> → Submit</li>
+          <li>URL Inspection → enter homepage URL → <strong>Request Indexing</strong></li>
+        </ol>
+
+        <h3>Bing Webmaster Tools</h3>
+        <ol>
+          <li>Go to <strong>bing.com/webmasters</strong> → Get Started → Sign in with Google</li>
+          <li>Click <strong>Import from Google Search Console</strong> → authorize → import</li>
+          <li>URL Submission → submit your homepage URL</li>
+        </ol>
+
+        <h3>Off-Site Promotion (Amplifies Indexing Speed)</h3>
+        <ul>
+          <li><strong>Reddit:</strong> Post in relevant subreddit (r/webtools, r/cooltools) — write honestly: "I made this free tool, thought someone might find it useful"</li>
+          <li><strong>Quora:</strong> Answer a relevant question and mention your tool as a resource</li>
+          <li><strong>Social media:</strong> Twitter/X, LinkedIn, Instagram — even 5–10 shares help</li>
+          <li><strong>Developer communities:</strong> Post on dev.to or Hashnode if it's a developer-focused tool</li>
+        </ul>
+
+        <div class="callout callout-green">
+          <span class="callout-icon">→</span>
+          <div class="callout-body"><p>Social signals and backlinks tell Google your site is real and people find it valuable. They accelerate the time to your first ranking from months to weeks in some cases.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 11 ===================== -->
+  <div class="section-card" id="s11">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-amber">💰</div>
+        <div>
+          <h2>Phase 9 — Apply for Google AdSense</h2>
+          <span class="phase-label">Requirements · Application · ads.txt · Auto Ads</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <div class="callout callout-red">
+          <span class="callout-icon">✗</span>
+          <div class="callout-body">
+            <strong>Transcript Correction — "10 daily users" threshold is a myth</strong>
+            <p>Google has NO official minimum traffic requirement. What truly matters: content quality, required pages (Privacy Policy, ToS, About, Contact), policy compliance, and some organic activity. Practically: wait 4–6 weeks after launch before applying.</p>
+          </div>
+        </div>
+
+        <h3>Pre-Application Checklist</h3>
+        <ul>
+          <li>Site has been live for at least <strong>4–6 weeks</strong></li>
+          <li>Privacy Policy page — accessible from homepage</li>
+          <li>Terms of Service page — accessible from homepage</li>
+          <li>About page — with real information</li>
+          <li>Contact page — at minimum an email address</li>
+          <li>All 4 pages linked in homepage header or footer</li>
+          <li>Site is mobile-responsive</li>
+          <li>Site loads fast — test at PageSpeed Insights (aim for 90+)</li>
+          <li>Site is on HTTPS — Cloudflare handles this automatically</li>
+          <li>Google Analytics shows some real users visiting</li>
+          <li><code>ads.txt</code> file exists in <code>/public/</code> directory</li>
+        </ul>
+
+        <h3>Application Steps</h3>
+        <ol>
+          <li>Go to <strong>adsense.google.com</strong> (NOT "ads.g.com" — that was wrong in transcript)</li>
+          <li>Add Site → enter domain (without https) → Save</li>
+          <li>Sites → find your site → Verify site ownership → copy the <code>&lt;script&gt;</code> tag</li>
+          <li>Tell AI: <em>"Add this AdSense script to the &lt;head&gt; of our layout: [paste tag]"</em></li>
+          <li>Deploy: <code>npm run deploy</code></li>
+          <li>Back in AdSense → wait 10 seconds → check box → Verify → Next → Request Review</li>
+          <li>Create consent message → Submit</li>
+        </ol>
+
+        <h3>Fix "ads.txt Not Found" Error</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <div class="code-content"><pre><span class="cm"># 1. In AdSense → Sites → click ads.txt → copy content</span>
+<span class="cm"># 2. Create file in your project:</span>
+touch public/ads.txt
+<span class="cm"># 3. Paste the copied content into it</span>
+<span class="cm"># 4. Deploy:</span>
+npm run deploy
+<span class="cm"># 5. Verify: visit yourdomain.com/ads.txt in browser</span></pre></div>
+        </div>
+
+        <h3>Common Rejection Reasons &amp; Fixes</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rejection Reason</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Insufficient content</td><td>Add more descriptive text, FAQs, usage guides to tool pages</td></tr>
+              <tr><td>Missing required pages</td><td>Ensure Privacy Policy, Terms, About, Contact all present and linked</td></tr>
+              <tr><td>Site navigation issues</td><td>Ensure all links work, no broken pages, clear menu</td></tr>
+              <tr><td>Policy violation</td><td>Review AdSense Program Policies — remove any prohibited content</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-blue">
+          <span class="callout-icon">ℹ</span>
+          <div class="callout-body"><p><strong>First-time rejection is common and normal.</strong> The creator himself says almost every site gets rejected once. Read the rejection reason, fix it, and reapply. After approval, enable Auto Ads in AdSense → Ads → Auto Ads → Edit → Turn On → Apply to Site → Save.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 12 ===================== -->
+  <div class="section-card" id="s12">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-green">📊</div>
+        <div>
+          <h2>Phase 10 — Monitor, Iterate &amp; Scale</h2>
+          <span class="phase-label">Analytics · Optimization · Portfolio Strategy</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <h3>What to Check Weekly</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tool</th><th>What to Look At</th><th>What to Do</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Google Analytics</strong></td><td>Daily users, session duration, bounce rate</td><td>If bounce &gt;80%, tool needs UX improvement</td></tr>
+              <tr><td><strong>Search Console</strong></td><td>Impressions, clicks, average position</td><td>Average position &lt;10 = page 1 ✓</td></tr>
+              <tr><td><strong>Bing Webmaster</strong></td><td>Bing-specific traffic</td><td>Track separately from Google</td></tr>
+              <tr><td><strong>AdSense</strong></td><td>RPM, Page Views, CTR, Earnings</td><td>If CTR very low, optimize ad placement</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Beyond AdSense: Additional Monetization</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>When</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Ezoic</strong></td><td>After ~10k monthly sessions</td><td>Higher RPM than AdSense for some niches</td></tr>
+              <tr><td><strong>Carbon Ads</strong></td><td>Developer-focused tools</td><td>Premium developer-focused ad network</td></tr>
+              <tr><td><strong>Sponsored placement</strong></td><td>Once ranked #1</td><td>Relevant companies may pay for sponsored links</td></tr>
+              <tr><td><strong>Pro version upsell</strong></td><td>After validating demand</td><td>Paid tier: export features, no ads, more functions</td></tr>
+              <tr><td><strong>Email list</strong></td><td>Any time</td><td>Notify users of new tools you build</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 13 ===================== -->
+  <div class="section-card" id="s13">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-amber">🧮</div>
+        <div>
+          <h2>Realistic Income Timeline &amp; Estimator</h2>
+          <span class="phase-label">Interactive Calculator · Timeline · Projections</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <h3>Ranking Timeline</h3>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-month">Week 1–2</div><div class="timeline-text">Build tool, deploy to Cloudflare, submit to Google &amp; Bing</div></div>
+          <div class="timeline-item"><div class="timeline-month">Week 2–6</div><div class="timeline-text">Google indexes your site, starts crawling all pages</div></div>
+          <div class="timeline-item"><div class="timeline-month">Month 2–4</div><div class="timeline-text">Site appears bottom of page 2–3 for target keyword</div></div>
+          <div class="timeline-item"><div class="timeline-month">Month 4–6</div><div class="timeline-text">With good UX metrics, site climbs to page 1</div></div>
+          <div class="timeline-item"><div class="timeline-month">Month 6–12</div><div class="timeline-text">Stable top-10 position; consistent daily traffic; AdSense earnings active</div></div>
+        </div>
+
+        <h3>Income Estimator</h3>
+        <div class="estimator">
+          <h4>💰 AdSense Earnings Calculator</h4>
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Daily Visitors (US-heavy traffic)</span>
+              <span class="val" id="visVal">500</span>
+            </div>
+            <input type="range" id="visitors" min="50" max="10000" step="50" value="500" oninput="updateEstimator()">
+          </div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Number of Active Tools</span>
+              <span class="val" id="toolsVal">3</span>
+            </div>
+            <input type="range" id="tools" min="1" max="30" step="1" value="3" oninput="updateEstimator()">
+          </div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Avg RPM ($ per 1000 visitors)</span>
+              <span class="val" id="rpmVal">$2.00</span>
+            </div>
+            <input type="range" id="rpm" min="0.5" max="10" step="0.5" value="2" oninput="updateEstimator()">
+          </div>
+          <div class="estimator-result">
+            <div class="result-card">
+              <div class="label">Daily</div>
+              <div class="amount" id="daily">$3.00</div>
+              <div class="sub">per day</div>
+            </div>
+            <div class="result-card">
+              <div class="label">Monthly</div>
+              <div class="amount" id="monthly">$90</div>
+              <div class="sub">per month</div>
+            </div>
+            <div class="result-card">
+              <div class="label">Yearly</div>
+              <div class="amount" id="yearly">$1,095</div>
+              <div class="sub">passive income</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 14 ===================== -->
+  <div class="section-card" id="s14">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-red">🔎</div>
+        <div>
+          <h2>Corrections &amp; Fact-Checks from Transcript</h2>
+          <span class="phase-label">9 Issues Found · Verified Against Current Sources</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+
+        <div class="correction-card">
+          <div class="correction-header">
+            <span class="correction-status status-verified">✓ VERIFIED</span>
+            <span class="correction-title">Cloudflare acquired Astro JS</span>
+          </div>
+          <div class="correction-body">
+            <div class="original">"Cloudflare recently acquired Astro JS"</div>
+            <div class="fixed">✓ Confirmed. Cloudflare officially acquired The Astro Technology Company on <strong>January 16, 2026</strong>. Astro remains open-source and MIT-licensed. This makes Cloudflare Pages + Astro an even stronger pairing going forward.</div>
+          </div>
+        </div>
+
+        <div class="correction-card">
+          <div class="correction-header">
+            <span class="correction-status status-wrong">✗ WRONG</span>
+            <span class="correction-title">"10 daily users" threshold for AdSense</span>
+          </div>
+          <div class="correction-body">
+            <div class="original">"You cannot apply for AdSense until you have 10 users daily."</div>
+            <div class="fixed">✗ Incorrect. Google has <strong>no official minimum traffic requirement</strong> for AdSense. The real gates are content quality, required pages, and policy compliance. A practical guideline: wait 4–6 weeks after launch before applying, with some organic traffic visible in Analytics.</div>
+          </div>
+        </div>
+
+        <div class="correction-card">
+          <div class="correction-header">
+            <span class="correction-status status-wrong">✗ WRONG</span>
+            <span class="correction-title">Wrong AdSense URL — "ads.g.com"</span>
+          </div>
+          <div class="correction-body">
+            <div class="original">"Go to ads.g.com and sign in"</div>
+            <div class="fixed">✗ Incorrect URL. The correct and only official URL is <strong>adsense.google.com</strong> — not "ads.g.com" which is an unrelated domain.</div>
+          </div>
+        </div>
+
+        <div class="correction-card">
+          <div class="correction-header">
+            <span class="correction-status status-gap">⊕ GAP</span>
+            <span class="correction-title">Cloudflare Pages free tier — actually unlimited</span>
+          </div>
+          <div class="correction-body">
+            <div class="original">"The Cloudflare worker limit is around 1 lakh (100,000) per day"</div>
+            <div class="fixed">⊕ Gap filled. Cloudflare Pages (static sites) has <strong>unlimited requests</strong> on the free tier. The 100k/day limit applies only to Cloudflare Workers (server-side code). Since you deploy to Pages, you have no effective request limit on the free plan.</div>
+          </div>
+        </div>
+
+        <div class="correction-card">
+          <div class="correction-header">
+            <span class="correction-status status-partial">~ PARTIAL</span>
+            <span class="correction-title">Next.js SEO claim overstated</span>
+          </div>
+          <div class="correction-body">
+            <div class="original">"Next.js SEO is utter nonsense. Websites don't rank on Google."</div>
+            <div class="fixed">~ Overstated. Next.js with proper SSR/SSG <em>does</em> rank on Google — many top sites use it. The accurate statement: <strong>Astro is better for micro-tool websites</strong> because it ships zero JavaScript by default, producing faster pages and better Core Web Vitals — which directly impact rankings for static content sites.</div>
+          </div>
+        </div>
+
+        <div class="correction-card">
+          <div class="correction-header">
+            <span class="correction-status status-gap">⊕ GAP</span>
+            <span class="correction-title">Core Web Vitals not mentioned</span>
+          </div>
+          <div class="correction-body">
+            <div class="fixed">⊕ Gap filled. Google uses <strong>Core Web Vitals</strong> (LCP, INP, CLS) as direct ranking signals since 2021. Check scores at pagespeed.web.dev — aim for 90+. Astro + Cloudflare Pages naturally achieves this if you avoid unnecessary large images, don't import heavy JS libraries, and use <code>loading="lazy"</code> on images.</div>
+          </div>
+        </div>
+
+        <div class="correction-card">
+          <div class="correction-header">
+            <span class="correction-status status-gap">⊕ GAP</span>
+            <span class="correction-title">WebApplication structured data not mentioned</span>
+          </div>
+          <div class="correction-body">
+            <div class="fixed">⊕ Gap filled. In addition to FAQPage schema, add <strong>WebApplication schema.org JSON-LD</strong> to your tool's main page. This explicitly tells Google your site is a web app, which can earn a rich result in search. Prompt your AI: "Add WebApplication schema.org structured data to the home page JSON-LD, including name, url, description, and applicationCategory."</div>
+          </div>
+        </div>
+
+        <div class="correction-card">
+          <div class="correction-header">
+            <span class="correction-status status-partial">~ PARTIAL</span>
+            <span class="correction-title">Tailwind version note missing</span>
+          </div>
+          <div class="correction-body">
+            <div class="fixed">~ Gap filled. Explicitly use <strong>Tailwind v3</strong>. Most AI coding tools are well-trained on v3 but produce inconsistent results with v4 (released 2024). When setting up Astro: <code>npx astro add tailwind</code> installs v3 by default. Do not manually upgrade to v4 unless you know what you're doing.</div>
+          </div>
+        </div>
+
+        <div class="correction-card">
+          <div class="correction-header">
+            <span class="correction-status status-partial">~ PARTIAL</span>
+            <span class="correction-title">AdSense approval timeline overstated</span>
+          </div>
+          <div class="correction-body">
+            <div class="original">"You'll need to apply to the site after at least a month. First application almost always gets rejected."</div>
+            <div class="fixed">~ Nuanced. Approval can happen in 1–14 days, not necessarily a month. Rejection is common but not universal. The real checklist for approval is content quality + required pages + policy compliance — not a specific time threshold.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 15 ===================== -->
+  <div class="section-card" id="s15">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-green">✅</div>
+        <div>
+          <h2>Master Checklist</h2>
+          <span class="phase-label">52 Tasks · Track Your Progress · Interactive</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+
+        <div class="checklist-group" data-group="build">
+          <div class="checklist-group-label">Build Phase</div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Problem identified and validated</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Keyword researched (Ahrefs) — 500–10,000/month US</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Competitors analyzed — improvements noted</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Domain chosen (.com, keyword included, short)</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Dev environment set up (Git, Node.js, VS Code, AI tool)</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Astro JS installed</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>AI skills installed (design.md, Tailwind docs, Astro MCP)</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Tool built with AI — functionally complete</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Dark mode added with keyboard toggle</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Mobile responsive — tested at 375px width</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Privacy Policy page created and linked in footer</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Terms of Service page created and linked</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>About page created and linked</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Contact page created and linked</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Custom 404 error page created</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Favicon created and added (logofas.t + realfavicongenerator)</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>On-page SEO done (title, meta, headings, structured data)</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>FAQ section added with FAQPage JSON-LD schema</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>WebApplication structured data added</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>sitemap.xml created</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>robots.txt created with sitemap link</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Google Analytics script added to &lt;head&gt;</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>All changes committed to Git</label></div>
+        </div>
+
+        <div class="checklist-group" data-group="deploy">
+          <div class="checklist-group-label">Deploy Phase</div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Cloudflare account created</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Logged in to Wrangler (npx wrangler login)</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Deployed to Cloudflare Pages</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>npm run deploy command added to package.json</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Domain purchased (.com, 1-year plan only)</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Domain added to Cloudflare</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Nameservers updated at registrar</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Custom domain connected (both root AND www)</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Duplicate content fixed (_headers file — noindex pages.dev)</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Re-deployed after _headers fix</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Verified noindex on pages.dev URL (DevTools check)</label></div>
+        </div>
+
+        <div class="checklist-group" data-group="seo">
+          <div class="checklist-group-label">SEO &amp; Indexing Phase</div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Google Search Console property created</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>TXT DNS record added for GSC verification</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Sitemap submitted to Google Search Console</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Homepage URL indexed (Request Indexing)</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Bing Webmaster Tools set up (import from GSC)</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>URL submitted to Bing</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>PageSpeed Insights score checked (aim 90+)</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Shared on at least 2 external platforms (Reddit, Quora, etc.)</label></div>
+        </div>
+
+        <div class="checklist-group" data-group="monetize">
+          <div class="checklist-group-label">Monetization Phase (after 4–6 weeks)</div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Google Analytics shows consistent organic visitors</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>AdSense account created at adsense.google.com</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Site added in AdSense</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>AdSense script tag added to &lt;head&gt;</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Deployed with AdSense script</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Ownership verified in AdSense</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Review requested</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Consent message created (GDPR banner)</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>ads.txt created in /public/ and deployed</label></div>
+          <div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Auto Ads enabled after approval</label></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- RESOURCES -->
+  <div class="section-card" id="resources">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-header-left">
+        <div class="section-icon ic-blue">🔗</div>
+        <div>
+          <h2>All Resources &amp; Links</h2>
+          <span class="phase-label">Quick Reference</span>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <div class="resource-grid">
+          <a class="resource-card" href="https://docs.astro.build" target="_blank">
+            <div class="r-label">Framework</div>
+            <div class="r-name">Astro JS Docs</div>
+            <div class="r-url">docs.astro.build</div>
+          </a>
+          <a class="resource-card" href="https://pages.cloudflare.com" target="_blank">
+            <div class="r-label">Hosting</div>
+            <div class="r-name">Cloudflare Pages</div>
+            <div class="r-url">pages.cloudflare.com</div>
+          </a>
+          <a class="resource-card" href="https://ahrefs.com/keyword-generator" target="_blank">
+            <div class="r-label">Keywords</div>
+            <div class="r-name">Ahrefs Free Keyword Generator</div>
+            <div class="r-url">ahrefs.com/keyword-generator</div>
+          </a>
+          <a class="resource-card" href="https://instantdomainsearch.com" target="_blank">
+            <div class="r-label">Domain Search</div>
+            <div class="r-name">Instant Domain Search</div>
+            <div class="r-url">instantdomainsearch.com</div>
+          </a>
+          <a class="resource-card" href="https://bigrock.in" target="_blank">
+            <div class="r-label">Domain Registrar (UPI)</div>
+            <div class="r-name">BigRock</div>
+            <div class="r-url">bigrock.in</div>
+          </a>
+          <a class="resource-card" href="https://in.godaddy.com" target="_blank">
+            <div class="r-label">Domain Registrar (UPI)</div>
+            <div class="r-name">GoDaddy India</div>
+            <div class="r-url">in.godaddy.com</div>
+          </a>
+          <a class="resource-card" href="https://namecheap.com" target="_blank">
+            <div class="r-label">Domain Registrar (Card)</div>
+            <div class="r-name">Namecheap</div>
+            <div class="r-url">namecheap.com</div>
+          </a>
+          <a class="resource-card" href="https://realfavicongenerator.net" target="_blank">
+            <div class="r-label">Favicon</div>
+            <div class="r-name">Real Favicon Generator</div>
+            <div class="r-url">realfavicongenerator.net</div>
+          </a>
+          <a class="resource-card" href="https://search.google.com/search-console" target="_blank">
+            <div class="r-label">Search Indexing</div>
+            <div class="r-name">Google Search Console</div>
+            <div class="r-url">search.google.com/search-console</div>
+          </a>
+          <a class="resource-card" href="https://bing.com/webmasters" target="_blank">
+            <div class="r-label">Search Indexing</div>
+            <div class="r-name">Bing Webmaster Tools</div>
+            <div class="r-url">bing.com/webmasters</div>
+          </a>
+          <a class="resource-card" href="https://analytics.google.com" target="_blank">
+            <div class="r-label">Analytics</div>
+            <div class="r-name">Google Analytics</div>
+            <div class="r-url">analytics.google.com</div>
+          </a>
+          <a class="resource-card" href="https://adsense.google.com" target="_blank">
+            <div class="r-label">Monetization</div>
+            <div class="r-name">Google AdSense</div>
+            <div class="r-url">adsense.google.com</div>
+          </a>
+          <a class="resource-card" href="https://pagespeed.web.dev" target="_blank">
+            <div class="r-label">Performance</div>
+            <div class="r-name">PageSpeed Insights</div>
+            <div class="r-url">pagespeed.web.dev</div>
+          </a>
+          <a class="resource-card" href="https://dash.cloudflare.com" target="_blank">
+            <div class="r-label">DNS + Hosting</div>
+            <div class="r-name">Cloudflare Dashboard</div>
+            <div class="r-url">dash.cloudflare.com</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Built from full transcript analysis · Verified against current best practices · <span>June 2026</span></p>
+    <p style="margin-top:0.5rem">All corrections and gap-fills are clearly marked in Section 14</p>
+  </footer>
+
+</div><!-- /page-wrapper -->
+
+<script>
+// ============================================================
+// ACCORDION
+// ============================================================
+function toggleSection(header) {
+  const card = header.closest('.section-card');
+  const body = card.querySelector('.section-body');
+  const isOpen = card.classList.contains('open');
+
+  if (isOpen) {
+    card.classList.remove('open', 'active');
+    body.classList.remove('open');
+  } else {
+    card.classList.add('open', 'active');
+    body.classList.add('open');
+    setTimeout(() => {
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 50);
+  }
+}
+
+function expandAll() {
+  document.querySelectorAll('.section-card').forEach(card => {
+    card.classList.add('open', 'active');
+    card.querySelector('.section-body').classList.add('open');
+  });
+}
+
+function collapseAll() {
+  document.querySelectorAll('.section-card').forEach(card => {
+    card.classList.remove('open', 'active');
+    card.querySelector('.section-body').classList.remove('open');
+  });
+}
+
+// ============================================================
+// COPY CODE
+// ============================================================
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  const text = pre.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+// ============================================================
+// CHECKLIST
+// ============================================================
+const TOTAL_CHECKS = 52;
+const groupCounts = { build: 23, deploy: 11, seo: 8, monetize: 10 };
+
+function toggleCheck(item) {
+  const cb = item.querySelector('input[type="checkbox"]');
+  cb.checked = !cb.checked;
+  item.classList.toggle('checked', cb.checked);
+  updateProgress();
+  saveChecks();
+}
+
+function updateProgress() {
+  const checked = document.querySelectorAll('.check-item input:checked').length;
+  const pct = Math.round((checked / TOTAL_CHECKS) * 100);
+
+  document.getElementById('checkCount').textContent = `${checked} / ${TOTAL_CHECKS} tasks`;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('navProgress').style.width = pct + '%';
+
+  // Update pills
+  const groups = { build: 0, deploy: 0, seo: 0, monetize: 0 };
+  document.querySelectorAll('.checklist-group').forEach(group => {
+    const name = group.dataset.group;
+    const done = group.querySelectorAll('input:checked').length;
+    const total = group.querySelectorAll('input').length;
+    groups[name] = done;
+    const pill = document.getElementById('pill-' + name);
+    if (pill) {
+      pill.classList.toggle('done', done === total && total > 0);
+    }
+  });
+}
+
+function saveChecks() {
+  const states = [...document.querySelectorAll('.check-item input')].map(cb => cb.checked);
+  try { localStorage.setItem('mchecks', JSON.stringify(states)); } catch(e) {}
+}
+
+function loadChecks() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('mchecks') || '[]');
+    document.querySelectorAll('.check-item').forEach((item, i) => {
+      if (saved[i]) {
+        item.querySelector('input').checked = true;
+        item.classList.add('checked');
+      }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+
+// ============================================================
+// INCOME ESTIMATOR
+// ============================================================
+function updateEstimator() {
+  const visitors = +document.getElementById('visitors').value;
+  const tools = +document.getElementById('tools').value;
+  const rpm = +document.getElementById('rpm').value;
+
+  document.getElementById('visVal').textContent = visitors.toLocaleString();
+  document.getElementById('toolsVal').textContent = tools;
+  document.getElementById('rpmVal').textContent = '$' + rpm.toFixed(2);
+
+  const dailyPerTool = (visitors / 1000) * rpm;
+  const totalDaily = dailyPerTool * tools;
+  const monthly = totalDaily * 30;
+  const yearly = totalDaily * 365;
+
+  const fmt = n => n >= 1000
+    ? '$' + (n / 1000).toFixed(1) + 'k'
+    : '$' + n.toFixed(2);
+
+  document.getElementById('daily').textContent = fmt(totalDaily);
+  document.getElementById('monthly').textContent = fmt(monthly);
+  document.getElementById('yearly').textContent = fmt(yearly);
+}
+
+// ============================================================
+// STICKY NAV
+// ============================================================
+const stickyNav = document.getElementById('stickyNav');
+window.addEventListener('scroll', () => {
+  stickyNav.classList.toggle('visible', window.scrollY > 200);
+});
+
+// ============================================================
+// INTERSECTION OBSERVER — animate cards in
+// ============================================================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.section-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.04) + 's';
+  observer.observe(el);
+});
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  loadChecks();
+  updateEstimator();
+
+  // Open first section by default
+  const first = document.querySelector('.section-card');
+  if (first) {
+    first.classList.add('open', 'active');
+    first.querySelector('.section-body').classList.add('open');
+  }
+});
+</script>
+</body>
+</html>
